@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-sheets-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiSheets",
+  "ontologySha256": "3ad5b37e3c32d7086ac03c89cce9c76eda10d82b2fd83788deec1c56dc807846",
+  "ontologyMetadataSha256": "c626d66ba2165bf7df48cd8a7abcd37224b4518455057da6993e2023718ed25d",
+  "sdkTreeSha256": "34e695ba5561e0f53858e6fefb411432771afdcd124d8975cbf4b49465e65018",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "3146c2204e8bf7132013cca729f6401a2875f6401b1514b4f5574e19cc379488"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "e1a9103296ee6edaca6be27827184932eb901c00564f96d3a4925544d687a3d9"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "c0a879556ff37afedaf42384e464f6c3ca2a506faf70acd0150e5ea1bb546963"
+    },
+    {
+      "path": "sdk/ontology/actions/addTabToWorkbook.ts",
+      "sha256": "001ded24a10dbeed345b14acbb7bb4cf3de3a4504838476acdbd67d1e4c0a399"
+    },
+    {
+      "path": "sdk/ontology/actions/createWorkbook.ts",
+      "sha256": "df3d3cc0f896f598f5bb34f94fa6ae5c5f203644209cf61209f9a2ab0b699cd6"
+    },
+    {
+      "path": "sdk/ontology/actions/defineNamedRange.ts",
+      "sha256": "4a214fb74a72d98c7508f8b84b7c3ed55fa775892c3ca6c4f2087ea7ad620169"
+    },
+    {
+      "path": "sdk/ontology/actions/projectWorkbookToEnvelope.ts",
+      "sha256": "857b6cfb8b703dce3471ccb11ec1f0d8598e4452386fe670abee958447211d7f"
+    },
+    {
+      "path": "sdk/ontology/actions/rehydrateWireEnvelope.ts",
+      "sha256": "c4b4ffda865eb821ed9400a0789ab899dcd95170ae751f03a0a758d9dcfa1c78"
+    },
+    {
+      "path": "sdk/ontology/actions/setBoundedCellValue.ts",
+      "sha256": "c23646d4615e5e052f9677b64b0a617c99c9f660ac8fd6b850e91433aef4eeb2"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "a834db9ad4b4bdfb0a8300c805e9dccd091be203574f3721d99c93d92d4b0bf3"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "a445bc50fe03d3b1c9a673c985cadac6fd7fdb1893f6d622b31e8230cc4370ef"
+    },
+    {
+      "path": "sdk/ontology/objects/BoundedCell.ts",
+      "sha256": "97056e32ae15dc7ec1b3e219131a7961efba7504c4451402c951ee1ad8923227"
+    },
+    {
+      "path": "sdk/ontology/objects/ChartDescriptor.ts",
+      "sha256": "0ebcd066f702bb630d58d62b87d57d196d5d8310a8be00dac3703e1a066cf588"
+    },
+    {
+      "path": "sdk/ontology/objects/NamedRange.ts",
+      "sha256": "c5caf235abf0dfd3c771d6fffc9d15b4463df98b858d1f6ec56e93b8a286a98e"
+    },
+    {
+      "path": "sdk/ontology/objects/Tab.ts",
+      "sha256": "9b4e444db9787956dd9c1bc21e5850bcdf3e1214d0179605cc62a0bc770b6569"
+    },
+    {
+      "path": "sdk/ontology/objects/WireEnvelope.ts",
+      "sha256": "9111cad778e88d50cdb4156e1db751234012c490379cf18cfa7dad4650a1eae2"
+    },
+    {
+      "path": "sdk/ontology/objects/Workbook.ts",
+      "sha256": "f5d4b8eaabc7cff45838c1ee433d2a9d12219f9a4af96f572661d4468358c252"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
