@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace rehydrateWireEnvelope {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    contentType: {
-      displayName: 'ContentType';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -35,12 +35,6 @@ export namespace rehydrateWireEnvelope {
       nullable: false;
       type: 'string';
     };
-    envelopeType: {
-      displayName: 'EnvelopeType';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -53,17 +47,35 @@ export namespace rehydrateWireEnvelope {
       nullable: false;
       type: 'string';
     };
-    isRehydrated: {
-      displayName: 'IsRehydrated';
+    lastModified: {
+      displayName: 'LastModified';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
+      type: 'timestamp';
     };
-    projectedAt: {
-      displayName: 'ProjectedAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    tabCount: {
+      displayName: 'TabCount';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    title: {
+      displayName: 'Title';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,10 +92,10 @@ export namespace rehydrateWireEnvelope {
   };
 
   /**
-   * Rehydrates a projected wire envelope back into the full workbook model, restoring cell address vectors and typed identifiers.
+   * Reads a wire envelope and reconstructs the full workbook model. Mirrors the rehydrateWireEnvelope action in osdk/sdk/ontology/actions/rehydrateWireEnvelope.ts.
    */
   export interface Params {
-    readonly contentType: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -91,15 +103,19 @@ export namespace rehydrateWireEnvelope {
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly envelopeType: ActionParam.PrimitiveType<'string'>;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isRehydrated: ActionParam.PrimitiveType<'boolean'>;
+    readonly lastModified: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly projectedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly tabCount: ActionParam.PrimitiveType<'integer'>;
+
+    readonly title: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +125,7 @@ export namespace rehydrateWireEnvelope {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Rehydrates a projected wire envelope back into the full workbook model, restoring cell address vectors and typed identifiers.
+     * Reads a wire envelope and reconstructs the full workbook model. Mirrors the rehydrateWireEnvelope action in osdk/sdk/ontology/actions/rehydrateWireEnvelope.ts.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: rehydrateWireEnvelope.Params,
@@ -124,31 +140,33 @@ export namespace rehydrateWireEnvelope {
 }
 
 /**
- * Rehydrates a projected wire envelope back into the full workbook model, restoring cell address vectors and typed identifiers.
+ * Reads a wire envelope and reconstructs the full workbook model. Mirrors the rehydrateWireEnvelope action in osdk/sdk/ontology/actions/rehydrateWireEnvelope.ts.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} contentType
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"string">} envelopeType
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isRehydrated
- * @param {ActionParam.PrimitiveType<"timestamp">} [projectedAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} lastModified
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} tabCount
+ * @param {ActionParam.PrimitiveType<"string">} title
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface rehydrateWireEnvelope extends ActionDefinition<rehydrateWireEnvelope.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'rehydrateWireEnvelope';
-    description: 'Rehydrates a projected wire envelope back into the full workbook model, restoring cell address vectors and typed identifiers.';
+    description: 'Reads a wire envelope and reconstructs the full workbook model. Mirrors the rehydrateWireEnvelope action in osdk/sdk/ontology/actions/rehydrateWireEnvelope.ts.';
     displayName: 'Rehydrate Wire Envelope';
     modifiedEntities: {
-      WireEnvelope: {
+      Workbook: {
         created: true;
         modified: false;
       };

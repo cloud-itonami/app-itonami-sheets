@@ -17,7 +17,7 @@ import type {
 
 export namespace ChartDescriptor {
   export type PropertyKeys =
-    | 'chartTitle'
+    | 'canonicalTargetId'
     | 'chartType'
     | 'createdAt'
     | 'dataSourceRange'
@@ -26,6 +26,9 @@ export namespace ChartDescriptor {
     | 'executionMode'
     | 'governanceStatus'
     | 'hasLegend'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'titleText'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -37,9 +40,9 @@ export namespace ChartDescriptor {
     /**
      *   property status: active
      *
-     *   display name: 'ChartTitle'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly chartTitle: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -91,6 +94,24 @@ export namespace ChartDescriptor {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TitleText'
+     */
+    readonly titleText: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
@@ -130,7 +151,7 @@ export interface ChartDescriptor extends $ObjectTypeDefinition {
     strictProps: ChartDescriptor.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ChartDescriptor';
-    description: 'Metadata describing a chart embedded in a workbook tab, including type and data source references.';
+    description: 'Metadata describing a chart embedded in a workbook tab, including type, data source, and axis labels. Maps to the ChartDescriptor record in chart.cljk.';
     displayName: 'Chart Descriptor';
     icon: {
       type: 'blueprint';
@@ -139,10 +160,10 @@ export interface ChartDescriptor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       parentTab: $ObjectMetadata.Link<Tab, false>;
@@ -154,9 +175,9 @@ export interface ChartDescriptor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ChartTitle'
+       *   display name: 'CanonicalTargetId'
        */
-      chartTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,6 +226,24 @@ export interface ChartDescriptor extends $ObjectTypeDefinition {
        *   display name: 'HasLegend'
        */
       hasLegend: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TitleText'
+       */
+      titleText: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

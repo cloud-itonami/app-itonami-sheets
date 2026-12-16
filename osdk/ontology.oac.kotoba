@@ -2,121 +2,141 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.itonamisheets.ontology
+(ontology cloud.itonami.itonamisheetsworkbook.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-sheets")
-  (:iri-base "https://itonami.cloud/ns/itonami-sheets#")
+  (:iri-base "https://itonami.cloud/ns/itonami-sheets-workbook#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :itonami-sheets/Workbook
+  (class :itonami-sheets-workbook/Workbook
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-sheets/DomainGovernedArtifact])
-    (:primary-key :itonami-sheets/entityId)
-    (:required [:itonami-sheets/entityId :itonami-sheets/title :itonami-sheets/resourceKind :itonami-sheets/envelopeFormat :itonami-sheets/isLocked])
-    (:invariant "A workbook must contain at least one tab; tab ids and named-range ids must remain strings through wire projection.")
-    (:meaning "Core domain model"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-sheets-workbook/entityId)
+    (:required [:itonami-sheets-workbook/entityId :itonami-sheets-workbook/title :itonami-sheets-workbook/tabCount :itonami-sheets-workbook/lastModified])
+    (:invariant "A workbook must contain at least one tab; tabCount property must equal the count of linked Tab objects.")
+    (:meaning "Root aggregate boundary for the workbook domain; all tabs, named ranges, and charts are reachable only through this aggregate."))
 
-  (class :itonami-sheets/Tab
+  (class :itonami-sheets-workbook/Tab
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-sheets/DomainGovernedArtifact])
-    (:primary-key :itonami-sheets/entityId)
-    (:required [:itonami-sheets/entityId :itonami-sheets/tabId :itonami-sheets/tabName :itonami-sheets/tabIndex :itonami-sheets/isVisible])
-    (:invariant "Cell addresses are [row col] vectors in the model and must be rehydrated from string projections like '[1 1]'.")
-    (:meaning "Cell storage structure"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-sheets-workbook/entityId)
+    (:required [:itonami-sheets-workbook/entityId :itonami-sheets-workbook/tabId :itonami-sheets-workbook/tabName :itonami-sheets-workbook/cellCount :itonami-sheets-workbook/isDefault])
+    (:invariant "cellAddress must match the pattern ''['d+ 'd+']' and numericValue must be null when rawValue is non-numeric.")
+    (:meaning "Enforces that cell addresses are well-formed and that numericValue is only populated when rawValue parses as a number."))
 
-  (class :itonami-sheets/BoundedCell
+  (class :itonami-sheets-workbook/BoundedCell
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-sheets/DomainGovernedArtifact])
-    (:primary-key :itonami-sheets/entityId)
-    (:required [:itonami-sheets/entityId :itonami-sheets/cellAddress :itonami-sheets/cellValue :itonami-sheets/formulaText :itonami-sheets/styleMetadata :itonami-sheets/isFormulaCell])
-    (:invariant "The envelope is a lossy projection; :sheets/type leaves as 'workbook' and cell address vectors leave as strings, requiring schema-aware rehy")
-    (:meaning "Serialization boundary"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-sheets-workbook/entityId)
+    (:required [:itonami-sheets-workbook/entityId :itonami-sheets-workbook/cellAddress :itonami-sheets-workbook/rawValue :itonami-sheets-workbook/formulaText :itonami-sheets-workbook/numericValue :itonami-sheets-workbook/hasStyle])
+    (:invariant "startRow <= endRow and startCol <= endCol, with all values >= 1.")
+    (:meaning "Validates that named range coordinates form a valid rectangular region within the parent workbook's tab dimensions."))
 
-  (class :itonami-sheets/NamedRange
+  (class :itonami-sheets-workbook/NamedRange
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-sheets/DomainGovernedArtifact])
-    (:primary-key :itonami-sheets/entityId)
-    (:required [:itonami-sheets/entityId :itonami-sheets/rangeId :itonami-sheets/rangeName :itonami-sheets/startRow :itonami-sheets/startCol :itonami-sheets/endRow :itonami-sheets/endCol])
-    (:invariant "Formula cells must reference valid cell addresses and named ranges within the same workbook; cross-workbook references are not supported.")
-    (:meaning "Computation engine"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-sheets-workbook/entityId)
+    (:required [:itonami-sheets-workbook/entityId :itonami-sheets-workbook/rangeName :itonami-sheets-workbook/startRow :itonami-sheets-workbook/startCol :itonami-sheets-workbook/endRow :itonami-sheets-workbook/endCol])
+    (:invariant "isRehydratable must be true only when the envelope was produced from a workbook with no unsupported cell types.")
+    (:meaning "Documents and constrains the lossy projection from workbook to wire envelope, ensuring rehydration fidelity."))
 
-  (class :itonami-sheets/ChartDescriptor
+  (class :itonami-sheets-workbook/ChartDescriptor
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-sheets/DomainGovernedArtifact])
-    (:primary-key :itonami-sheets/entityId)
-    (:required [:itonami-sheets/entityId :itonami-sheets/chartType :itonami-sheets/chartTitle :itonami-sheets/dataSourceRange :itonami-sheets/hasLegend])
-    (:invariant "Chart data sources must resolve to either a named range or a contiguous cell address within the parent tab.")
-    (:meaning "Visualization metadata"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-sheets-workbook/entityId)
+    (:required [:itonami-sheets-workbook/entityId :itonami-sheets-workbook/chartType :itonami-sheets-workbook/dataSourceRange :itonami-sheets-workbook/titleText :itonami-sheets-workbook/hasLegend])
+    (:invariant "executionMode must be VALIDATE_AND_EXECUTE only when validationDigest matches the current workbook state digest.")
+    (:meaning "Enforces the VALIDATE_ONLY vs VALIDATE_AND_EXECUTE admission model governed by the validationDigest shared property type."))
 
-  (class :itonami-sheets/WireEnvelope
+  (class :itonami-sheets-workbook/WireEnvelope
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-sheets/DomainGovernedArtifact])
-    (:primary-key :itonami-sheets/entityId)
-    (:required [:itonami-sheets/entityId :itonami-sheets/envelopeType :itonami-sheets/contentType :itonami-sheets/isRehydrated :itonami-sheets/projectedAt])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-sheets-workbook/entityId)
+    (:required [:itonami-sheets-workbook/entityId :itonami-sheets-workbook/resourceKind :itonami-sheets-workbook/contentType :itonami-sheets-workbook/payloadSize :itonami-sheets-workbook/isRehydratable])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "The Kotoba office envelope projection of a workbook, using application/json and the :sheets/workbook resource kind. This is a lossy projection requiring rehydration."))
+    (:meaning "Lossy projection of a workbook into the Kotoba office envelope wire format (application/json, :sheets/workbook resource kind). Used for serialization and round-trip via wire.cljk."))
 
-  (relation :itonami-sheets/workbookContainsTab
-    (:from :itonami-sheets/Workbook)
-    (:to :itonami-sheets/Tab)
-    (:foreign-key :itonami-sheets/entityId))
+  (relation :itonami-sheets-workbook/workbookContainsTab
+    (:from :itonami-sheets-workbook/Workbook)
+    (:to :itonami-sheets-workbook/Tab)
+    (:foreign-key :itonami-sheets-workbook/entityId))
 
-  (relation :itonami-sheets/tabContainsBoundedCell
-    (:from :itonami-sheets/Tab)
-    (:to :itonami-sheets/BoundedCell)
-    (:foreign-key :itonami-sheets/entityId))
+  (relation :itonami-sheets-workbook/tabContainsBoundedCell
+    (:from :itonami-sheets-workbook/Tab)
+    (:to :itonami-sheets-workbook/BoundedCell)
+    (:foreign-key :itonami-sheets-workbook/entityId))
 
-  (relation :itonami-sheets/tabContainsNamedRange
-    (:from :itonami-sheets/Tab)
-    (:to :itonami-sheets/NamedRange)
-    (:foreign-key :itonami-sheets/entityId))
+  (relation :itonami-sheets-workbook/workbookDefinesNamedRange
+    (:from :itonami-sheets-workbook/Workbook)
+    (:to :itonami-sheets-workbook/NamedRange)
+    (:foreign-key :itonami-sheets-workbook/entityId))
 
-  (relation :itonami-sheets/tabContainsChartDescriptor
-    (:from :itonami-sheets/Tab)
-    (:to :itonami-sheets/ChartDescriptor)
-    (:foreign-key :itonami-sheets/entityId))
+  (relation :itonami-sheets-workbook/tabContainsChart
+    (:from :itonami-sheets-workbook/Tab)
+    (:to :itonami-sheets-workbook/ChartDescriptor)
+    (:foreign-key :itonami-sheets-workbook/entityId))
 
-  (relation :itonami-sheets/workbookProjectedToWireEnvelope
-    (:from :itonami-sheets/Workbook)
-    (:to :itonami-sheets/WireEnvelope)
-    (:foreign-key :itonami-sheets/entityId))
+  (relation :itonami-sheets-workbook/workbookProjectedToEnvelope
+    (:from :itonami-sheets-workbook/Workbook)
+    (:to :itonami-sheets-workbook/WireEnvelope)
+    (:foreign-key :itonami-sheets-workbook/entityId))
 
-  (action :itonami-sheets/create-workbook
-    (:target :itonami-sheets/Workbook)
+  (cross-relation :itonami-sheets-workbook/itonamiSheetsWorkbookToRepositoryAnchor
+    (:from :itonami-sheets-workbook/Workbook)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :itonami-sheets-workbook/repositoryAnchorId))
+
+  (cross-relation :itonami-sheets-workbook/itonamiSheetsWorkbookToCanonicalParent
+    (:from :itonami-sheets-workbook/Workbook)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :itonami-sheets-workbook/canonicalTargetId))
+
+  (action :itonami-sheets-workbook/create-workbook
+    (:target :itonami-sheets-workbook/Workbook)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Creates a new workbook entity with the given title and resource kind, initializing it as empty with no tabs."))
+    (:meaning "Creates a new workbook artifact with a title and initial empty tab. Mirrors the createWorkbook action in osdk/sdk/ontology/actions/createWorkbook.ts."))
 
-  (action :itonami-sheets/add-tab-to-workbook
-    (:target :itonami-sheets/Tab)
+  (action :itonami-sheets-workbook/add-tab-to-workbook
+    (:target :itonami-sheets-workbook/Tab)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Adds a new tab to an existing workbook, assigning the next available tab index and a unique string tab id."))
+    (:meaning "Appends a new tab to an existing workbook. Mirrors the addTabToWorkbook action in osdk/sdk/ontology/actions/addTabToWorkbook.ts."))
 
-  (action :itonami-sheets/set-bounded-cell-value
-    (:target :itonami-sheets/BoundedCell)
+  (action :itonami-sheets-workbook/define-named-range
+    (:target :itonami-sheets-workbook/NamedRange)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Updates the cell value or formula text of a bounded cell within a tab, respecting the bounded-cell-table-v1 migration schema."))
+    (:meaning "Registers a named range on a workbook with explicit start/end row and column bounds. Mirrors the defineNamedRange action in osdk/sdk/ontology/actions/defineNamedRange.ts."))
 
-  (action :itonami-sheets/define-named-range
-    (:target :itonami-sheets/NamedRange)
+  (action :itonami-sheets-workbook/set-bounded-cell-value
+    (:target :itonami-sheets-workbook/BoundedCell)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Creates a named range on a tab with the specified row/column boundaries, ensuring the range id is a stable string."))
+    (:meaning "Updates the raw value or formula of a bounded cell within a tab. Mirrors the setBoundedCellValue action in osdk/sdk/ontology/actions/setBoundedCellValue.ts."))
 
-  (action :itonami-sheets/project-workbook-to-envelope
-    (:target :itonami-sheets/WireEnvelope)
+  (action :itonami-sheets-workbook/project-workbook-to-envelope
+    (:target :itonami-sheets-workbook/WireEnvelope)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Projects a workbook into the Kotoba office wire envelope format, producing a lossy JSON projection that requires rehydration for full fidelity."))
+    (:meaning "Serializes a workbook into the Kotoba office wire envelope format. Mirrors the projectWorkbookToEnvelope action in osdk/sdk/ontology/actions/projectWorkbookToEnvelope.ts."))
 
-  (action :itonami-sheets/rehydrate-wire-envelope
-    (:target :itonami-sheets/WireEnvelope)
+  (action :itonami-sheets-workbook/rehydrate-wire-envelope
+    (:target :itonami-sheets-workbook/Workbook)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Rehydrates a projected wire envelope back into the full workbook model, restoring cell address vectors and typed identifiers."))
+    (:meaning "Reads a wire envelope and reconstructs the full workbook model. Mirrors the rehydrateWireEnvelope action in osdk/sdk/ontology/actions/rehydrateWireEnvelope.ts."))
 
 )

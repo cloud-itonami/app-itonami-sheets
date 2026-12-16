@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-sheets under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,20 +128,22 @@ export const objWorkbook = defineObject({
   apiName: "Workbook",
   displayName: "Workbook",
   pluralDisplayName: "Workbooks",
-  description: "Top-level spreadsheet artifact containing tabs, named ranges, and chart descriptors, projected via the Kotoba office envelope.",
+  description: "Top-level spreadsheet artifact containing tabs, named ranges, and chart descriptors. Mirrors the kotoba-lang/sheets model.cljk workbook record.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     title: str(),
-    resourceKind: str(),
-    envelopeFormat: str(),
-    isLocked: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    tabCount: int(),
+    lastModified: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -107,7 +153,7 @@ export const objTab = defineObject({
   apiName: "Tab",
   displayName: "Tab",
   pluralDisplayName: "Tabs",
-  description: "A single worksheet tab within a workbook, identified by a string id.",
+  description: "A single worksheet tab within a workbook, identified by a stable string id. Corresponds to the Tab record in model.cljk.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -115,12 +161,15 @@ export const objTab = defineObject({
     entityId: str(),
     tabId: str(),
     tabName: str(),
-    tabIndex: int(),
-    isVisible: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    cellCount: int(),
+    isDefault: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -130,21 +179,24 @@ export const objBoundedCell = defineObject({
   apiName: "BoundedCell",
   displayName: "Bounded Cell",
   pluralDisplayName: "Bounded Cells",
-  description: "A single cell within a tab, carrying a value, optional formula, and style metadata. Cell addresses are represented as [row col] vectors in the model and as strings on the wire.",
+  description: "A single cell with a bounded value, formula, or style metadata. Maps to the BoundedCell record in bounded_cells.kotoba.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     cellAddress: str(),
-    cellValue: str(),
+    rawValue: str(),
     formulaText: str(),
-    styleMetadata: str(),
-    isFormulaCell: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    numericValue: dbl(),
+    hasStyle: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -154,22 +206,24 @@ export const objNamedRange = defineObject({
   apiName: "NamedRange",
   displayName: "Named Range",
   pluralDisplayName: "Named Ranges",
-  description: "A named reference to a contiguous range of cells, identified by a string id that must survive wire projection.",
+  description: "A named reference to a contiguous range of cells, used for formulas and chart data sources. Corresponds to the NamedRange record in model.cljk.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    rangeId: str(),
     rangeName: str(),
     startRow: int(),
     startCol: int(),
     endRow: int(),
     endCol: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -179,20 +233,23 @@ export const objChartDescriptor = defineObject({
   apiName: "ChartDescriptor",
   displayName: "Chart Descriptor",
   pluralDisplayName: "Chart Descriptors",
-  description: "Metadata describing a chart embedded in a workbook tab, including type and data source references.",
+  description: "Metadata describing a chart embedded in a workbook tab, including type, data source, and axis labels. Maps to the ChartDescriptor record in chart.cljk.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     chartType: str(),
-    chartTitle: str(),
     dataSourceRange: str(),
+    titleText: str(),
     hasLegend: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -202,20 +259,23 @@ export const objWireEnvelope = defineObject({
   apiName: "WireEnvelope",
   displayName: "Wire Envelope",
   pluralDisplayName: "Wire Envelopes",
-  description: "The Kotoba office envelope projection of a workbook, using application/json and the :sheets/workbook resource kind. This is a lossy projection requiring rehydration.",
+  description: "Lossy projection of a workbook into the Kotoba office envelope wire format (application/json, :sheets/workbook resource kind). Used for serialization and round-trip via wire.cljk.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    envelopeType: str(),
+    resourceKind: str(),
     contentType: str(),
-    isRehydrated: bool(),
-    projectedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    payloadSize: int(),
+    isRehydratable: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -267,10 +327,10 @@ export const linkTabContainsBoundedCell = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkTabContainsNamedRange = defineLink({
-  apiName: "tabContainsNamedRange",
+export const linkWorkbookDefinesNamedRange = defineLink({
+  apiName: "workbookDefinesNamedRange",
   one: {
-    object: objTab,
+    object: objWorkbook,
     metadata: {
       apiName: "namedRanges",
       displayName: "namedRanges",
@@ -281,17 +341,17 @@ export const linkTabContainsNamedRange = defineLink({
   toMany: {
     object: objNamedRange,
     metadata: {
-      apiName: "parentTab",
-      displayName: "parentTab",
-      pluralDisplayName: "parentTab",
+      apiName: "parentWorkbook",
+      displayName: "parentWorkbook",
+      pluralDisplayName: "parentWorkbook",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkTabContainsChartDescriptor = defineLink({
-  apiName: "tabContainsChartDescriptor",
+export const linkTabContainsChart = defineLink({
+  apiName: "tabContainsChart",
   one: {
     object: objTab,
     metadata: {
@@ -313,8 +373,8 @@ export const linkTabContainsChartDescriptor = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkWorkbookProjectedToWireEnvelope = defineLink({
-  apiName: "workbookProjectedToWireEnvelope",
+export const linkWorkbookProjectedToEnvelope = defineLink({
+  apiName: "workbookProjectedToEnvelope",
   one: {
     object: objWorkbook,
     metadata: {
@@ -336,17 +396,63 @@ export const linkWorkbookProjectedToWireEnvelope = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "itonamiSheetsWorkbookToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "itonamiSheetsWorkbookGovernedRecords",
+      displayName: "itonamiSheetsWorkbookGovernedRecords",
+      pluralDisplayName: "itonamiSheetsWorkbookGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objWorkbook,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "itonamiSheetsWorkbookToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "itonamiSheetsWorkbookDomainItems",
+      displayName: "itonamiSheetsWorkbookDomainItems",
+      pluralDisplayName: "itonamiSheetsWorkbookDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objWorkbook,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionCreateWorkbook = defineCreateObjectAction({
   objectType: objWorkbook,
   apiName: "create-workbook",
   displayName: "Create Workbook",
-  description: "Creates a new workbook entity with the given title and resource kind, initializing it as empty with no tabs.",
+  description: "Creates a new workbook artifact with a title and initial empty tab. Mirrors the createWorkbook action in osdk/sdk/ontology/actions/createWorkbook.ts.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     title: reqStr(),
-    resourceKind: reqStr(),
-    envelopeFormat: reqStr(),
+    tabCount: reqInt(),
+    lastModified: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -359,32 +465,13 @@ export const actionAddTabToWorkbook = defineCreateObjectAction({
   objectType: objTab,
   apiName: "add-tab-to-workbook",
   displayName: "Add Tab to Workbook",
-  description: "Adds a new tab to an existing workbook, assigning the next available tab index and a unique string tab id.",
+  description: "Appends a new tab to an existing workbook. Mirrors the addTabToWorkbook action in osdk/sdk/ontology/actions/addTabToWorkbook.ts.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     tabId: reqStr(),
     tabName: reqStr(),
-    tabIndex: reqInt(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionSetBoundedCellValue = defineCreateObjectAction({
-  objectType: objBoundedCell,
-  apiName: "set-bounded-cell-value",
-  displayName: "Set Bounded Cell Value",
-  description: "Updates the cell value or formula text of a bounded cell within a tab, respecting the bounded-cell-table-v1 migration schema.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    cellAddress: reqStr(),
-    cellValue: reqStr(),
-    formulaText: reqStr(),
+    cellCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -397,13 +484,32 @@ export const actionDefineNamedRange = defineCreateObjectAction({
   objectType: objNamedRange,
   apiName: "define-named-range",
   displayName: "Define Named Range",
-  description: "Creates a named range on a tab with the specified row/column boundaries, ensuring the range id is a stable string.",
+  description: "Registers a named range on a workbook with explicit start/end row and column bounds. Mirrors the defineNamedRange action in osdk/sdk/ontology/actions/defineNamedRange.ts.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    rangeId: reqStr(),
     rangeName: reqStr(),
     startRow: reqInt(),
+    startCol: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionSetBoundedCellValue = defineCreateObjectAction({
+  objectType: objBoundedCell,
+  apiName: "set-bounded-cell-value",
+  displayName: "Set Bounded Cell Value",
+  description: "Updates the raw value or formula of a bounded cell within a tab. Mirrors the setBoundedCellValue action in osdk/sdk/ontology/actions/setBoundedCellValue.ts.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    cellAddress: reqStr(),
+    rawValue: reqStr(),
+    formulaText: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -415,14 +521,14 @@ export const actionDefineNamedRange = defineCreateObjectAction({
 export const actionProjectWorkbookToEnvelope = defineCreateObjectAction({
   objectType: objWireEnvelope,
   apiName: "project-workbook-to-envelope",
-  displayName: "Project Workbook to Wire Envelope",
-  description: "Projects a workbook into the Kotoba office wire envelope format, producing a lossy JSON projection that requires rehydration for full fidelity.",
+  displayName: "Project Workbook to Envelope",
+  description: "Serializes a workbook into the Kotoba office wire envelope format. Mirrors the projectWorkbookToEnvelope action in osdk/sdk/ontology/actions/projectWorkbookToEnvelope.ts.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    envelopeType: reqStr(),
+    resourceKind: reqStr(),
     contentType: reqStr(),
-    isRehydrated: reqBool(),
+    payloadSize: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -432,16 +538,16 @@ export const actionProjectWorkbookToEnvelope = defineCreateObjectAction({
 });
 
 export const actionRehydrateWireEnvelope = defineCreateObjectAction({
-  objectType: objWireEnvelope,
+  objectType: objWorkbook,
   apiName: "rehydrate-wire-envelope",
   displayName: "Rehydrate Wire Envelope",
-  description: "Rehydrates a projected wire envelope back into the full workbook model, restoring cell address vectors and typed identifiers.",
+  description: "Reads a wire envelope and reconstructs the full workbook model. Mirrors the rehydrateWireEnvelope action in osdk/sdk/ontology/actions/rehydrateWireEnvelope.ts.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    envelopeType: reqStr(),
-    contentType: reqStr(),
-    isRehydrated: reqBool(),
+    title: reqStr(),
+    tabCount: reqInt(),
+    lastModified: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

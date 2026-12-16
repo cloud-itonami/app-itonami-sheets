@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace addTabToWorkbook {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    cellCount: {
+      displayName: 'CellCount';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,23 +53,29 @@ export namespace addTabToWorkbook {
       nullable: false;
       type: 'string';
     };
-    isVisible: {
-      displayName: 'IsVisible';
+    isDefault: {
+      displayName: 'IsDefault';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     tabId: {
       displayName: 'TabId';
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    tabIndex: {
-      displayName: 'TabIndex';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
     };
     tabName: {
       displayName: 'TabName';
@@ -80,9 +98,13 @@ export namespace addTabToWorkbook {
   };
 
   /**
-   * Adds a new tab to an existing workbook, assigning the next available tab index and a unique string tab id.
+   * Appends a new tab to an existing workbook. Mirrors the addTabToWorkbook action in osdk/sdk/ontology/actions/addTabToWorkbook.ts.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly cellCount: ActionParam.PrimitiveType<'integer'>;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -93,11 +115,13 @@ export namespace addTabToWorkbook {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isVisible?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isDefault?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly tabId: ActionParam.PrimitiveType<'string'>;
-
-    readonly tabIndex: ActionParam.PrimitiveType<'integer'>;
 
     readonly tabName: ActionParam.PrimitiveType<'string'>;
 
@@ -109,7 +133,7 @@ export namespace addTabToWorkbook {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Adds a new tab to an existing workbook, assigning the next available tab index and a unique string tab id.
+     * Appends a new tab to an existing workbook. Mirrors the addTabToWorkbook action in osdk/sdk/ontology/actions/addTabToWorkbook.ts.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: addTabToWorkbook.Params,
@@ -124,20 +148,23 @@ export namespace addTabToWorkbook {
 }
 
 /**
- * Adds a new tab to an existing workbook, assigning the next available tab index and a unique string tab id.
+ * Appends a new tab to an existing workbook. Mirrors the addTabToWorkbook action in osdk/sdk/ontology/actions/addTabToWorkbook.ts.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"integer">} cellCount
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isVisible]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isDefault]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} tabId
- * @param {ActionParam.PrimitiveType<"integer">} tabIndex
  * @param {ActionParam.PrimitiveType<"string">} tabName
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -145,7 +172,7 @@ export namespace addTabToWorkbook {
 export interface addTabToWorkbook extends ActionDefinition<addTabToWorkbook.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'addTabToWorkbook';
-    description: 'Adds a new tab to an existing workbook, assigning the next available tab index and a unique string tab id.';
+    description: 'Appends a new tab to an existing workbook. Mirrors the addTabToWorkbook action in osdk/sdk/ontology/actions/addTabToWorkbook.ts.';
     displayName: 'Add Tab to Workbook';
     modifiedEntities: {
       Tab: {

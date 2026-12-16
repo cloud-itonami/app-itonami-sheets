@@ -17,16 +17,19 @@ import type {
 
 export namespace BoundedCell {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'cellAddress'
-    | 'cellValue'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'formulaText'
     | 'governanceStatus'
-    | 'isFormulaCell'
-    | 'styleMetadata'
+    | 'hasStyle'
+    | 'numericValue'
+    | 'ontologyVerificationState'
+    | 'rawValue'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -38,15 +41,15 @@ export namespace BoundedCell {
     /**
      *   property status: active
      *
-     *   display name: 'CellAddress'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly cellAddress: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CellValue'
+     *   display name: 'CellAddress'
      */
-    readonly cellValue: $PropType['string'] | undefined;
+    readonly cellAddress: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +89,33 @@ export namespace BoundedCell {
     /**
      *   property status: active
      *
-     *   display name: 'IsFormulaCell'
+     *   display name: 'HasStyle'
      */
-    readonly isFormulaCell: $PropType['boolean'] | undefined;
+    readonly hasStyle: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StyleMetadata'
+     *   display name: 'NumericValue'
      */
-    readonly styleMetadata: $PropType['string'] | undefined;
+    readonly numericValue: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RawValue'
+     */
+    readonly rawValue: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface BoundedCell extends $ObjectTypeDefinition {
     strictProps: BoundedCell.StrictProps;
     requiredProps: 'entityId';
     apiName: 'BoundedCell';
-    description: 'A single cell within a tab, carrying a value, optional formula, and style metadata. Cell addresses are represented as [row col] vectors in the model and as strings on the wire.';
+    description: 'A single cell with a bounded value, formula, or style metadata. Maps to the BoundedCell record in bounded_cells.kotoba.';
     displayName: 'Bounded Cell';
     icon: {
       type: 'blueprint';
@@ -146,10 +167,10 @@ export interface BoundedCell extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       parentTab: $ObjectMetadata.Link<Tab, false>;
@@ -161,15 +182,15 @@ export interface BoundedCell extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CellAddress'
+       *   display name: 'CanonicalTargetId'
        */
-      cellAddress: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CellValue'
+       *   display name: 'CellAddress'
        */
-      cellValue: $PropertyDef<'string', 'nullable', 'single'>;
+      cellAddress: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +230,33 @@ export interface BoundedCell extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsFormulaCell'
+       *   display name: 'HasStyle'
        */
-      isFormulaCell: $PropertyDef<'boolean', 'nullable', 'single'>;
+      hasStyle: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StyleMetadata'
+       *   display name: 'NumericValue'
        */
-      styleMetadata: $PropertyDef<'string', 'nullable', 'single'>;
+      numericValue: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RawValue'
+       */
+      rawValue: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

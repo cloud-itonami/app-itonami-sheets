@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { Tab } from './Tab.js';
+import type { Workbook } from './Workbook.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,6 +17,7 @@ import type {
 
 export namespace NamedRange {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'endCol'
@@ -24,18 +25,25 @@ export namespace NamedRange {
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'rangeId'
+    | 'ontologyVerificationState'
     | 'rangeName'
+    | 'repositoryAnchorId'
     | 'startCol'
     | 'startRow'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentTab: $SingleLinkAccessor<Tab>;
+    readonly parentWorkbook: $SingleLinkAccessor<Workbook>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,15 +89,21 @@ export namespace NamedRange {
     /**
      *   property status: active
      *
-     *   display name: 'RangeId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly rangeId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'RangeName'
      */
     readonly rangeName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +158,7 @@ export interface NamedRange extends $ObjectTypeDefinition {
     strictProps: NamedRange.StrictProps;
     requiredProps: 'entityId';
     apiName: 'NamedRange';
-    description: 'A named reference to a contiguous range of cells, identified by a string id that must survive wire projection.';
+    description: 'A named reference to a contiguous range of cells, used for formulas and chart data sources. Corresponds to the NamedRange record in model.cljk.';
     displayName: 'Named Range';
     icon: {
       type: 'blueprint';
@@ -153,18 +167,24 @@ export interface NamedRange extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentTab: $ObjectMetadata.Link<Tab, false>;
+      parentWorkbook: $ObjectMetadata.Link<Workbook, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,15 +230,21 @@ export interface NamedRange extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RangeId'
+       *   display name: 'OntologyVerificationState'
        */
-      rangeId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'RangeName'
        */
       rangeName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
