@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace projectWorkbookToEnvelope {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     contentType: {
       displayName: 'ContentType';
       multiplicity: false;
@@ -35,12 +41,6 @@ export namespace projectWorkbookToEnvelope {
       nullable: false;
       type: 'string';
     };
-    envelopeType: {
-      displayName: 'EnvelopeType';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -53,17 +53,35 @@ export namespace projectWorkbookToEnvelope {
       nullable: false;
       type: 'string';
     };
-    isRehydrated: {
-      displayName: 'IsRehydrated';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    projectedAt: {
-      displayName: 'ProjectedAt';
+    isRehydratable: {
+      displayName: 'IsRehydratable';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    payloadSize: {
+      displayName: 'PayloadSize';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    resourceKind: {
+      displayName: 'ResourceKind';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,9 +98,11 @@ export namespace projectWorkbookToEnvelope {
   };
 
   /**
-   * Projects a workbook into the Kotoba office wire envelope format, producing a lossy JSON projection that requires rehydration for full fidelity.
+   * Serializes a workbook into the Kotoba office wire envelope format. Mirrors the projectWorkbookToEnvelope action in osdk/sdk/ontology/actions/projectWorkbookToEnvelope.ts.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly contentType: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -91,15 +111,19 @@ export namespace projectWorkbookToEnvelope {
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly envelopeType: ActionParam.PrimitiveType<'string'>;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isRehydrated: ActionParam.PrimitiveType<'boolean'>;
+    readonly isRehydratable?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly projectedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly payloadSize: ActionParam.PrimitiveType<'integer'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly resourceKind: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace projectWorkbookToEnvelope {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Projects a workbook into the Kotoba office wire envelope format, producing a lossy JSON projection that requires rehydration for full fidelity.
+     * Serializes a workbook into the Kotoba office wire envelope format. Mirrors the projectWorkbookToEnvelope action in osdk/sdk/ontology/actions/projectWorkbookToEnvelope.ts.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: projectWorkbookToEnvelope.Params,
@@ -124,29 +148,32 @@ export namespace projectWorkbookToEnvelope {
 }
 
 /**
- * Projects a workbook into the Kotoba office wire envelope format, producing a lossy JSON projection that requires rehydration for full fidelity.
+ * Serializes a workbook into the Kotoba office wire envelope format. Mirrors the projectWorkbookToEnvelope action in osdk/sdk/ontology/actions/projectWorkbookToEnvelope.ts.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} contentType
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"string">} envelopeType
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isRehydrated
- * @param {ActionParam.PrimitiveType<"timestamp">} [projectedAt]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isRehydratable]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} payloadSize
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} resourceKind
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface projectWorkbookToEnvelope extends ActionDefinition<projectWorkbookToEnvelope.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'projectWorkbookToEnvelope';
-    description: 'Projects a workbook into the Kotoba office wire envelope format, producing a lossy JSON projection that requires rehydration for full fidelity.';
-    displayName: 'Project Workbook to Wire Envelope';
+    description: 'Serializes a workbook into the Kotoba office wire envelope format. Mirrors the projectWorkbookToEnvelope action in osdk/sdk/ontology/actions/projectWorkbookToEnvelope.ts.';
+    displayName: 'Project Workbook to Envelope';
     modifiedEntities: {
       WireEnvelope: {
         created: true;

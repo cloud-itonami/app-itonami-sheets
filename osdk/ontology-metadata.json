@@ -2,7 +2,7 @@
   "actionTypes": {
     "add-tab-to-workbook": {
       "apiName": "add-tab-to-workbook",
-      "description": "Adds a new tab to an existing workbook, assigning the next available tab index and a unique string tab id.",
+      "description": "Appends a new tab to an existing workbook. Mirrors the addTabToWorkbook action in osdk/sdk/ontology/actions/addTabToWorkbook.ts.",
       "displayName": "Add Tab to Workbook",
       "operations": [
         {
@@ -11,6 +11,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "cellCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "CellCount",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -100,12 +118,30 @@
             }
           }
         },
-        "isVisible": {
+        "isDefault": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsVisible",
+          "displayName": "IsDefault",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -115,15 +151,6 @@
           },
           "description": "",
           "displayName": "TabId",
-          "required": true,
-          "typeClasses": []
-        },
-        "tabIndex": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "TabIndex",
           "required": true,
           "typeClasses": []
         },
@@ -160,7 +187,7 @@
     },
     "create-workbook": {
       "apiName": "create-workbook",
-      "description": "Creates a new workbook entity with the given title and resource kind, initializing it as empty with no tabs.",
+      "description": "Creates a new workbook artifact with a title and initial empty tab. Mirrors the createWorkbook action in osdk/sdk/ontology/actions/createWorkbook.ts.",
       "displayName": "Create Workbook",
       "operations": [
         {
@@ -169,6 +196,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -193,15 +229,6 @@
           },
           "description": "",
           "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "envelopeFormat": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EnvelopeFormat",
           "required": true,
           "typeClasses": []
         },
@@ -267,21 +294,39 @@
             }
           }
         },
-        "isLocked": {
+        "lastModified": {
           "dataType": {
-            "type": "boolean"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "IsLocked",
-          "required": false,
+          "displayName": "LastModified",
+          "required": true,
           "typeClasses": []
         },
-        "resourceKind": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ResourceKind",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "tabCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "TabCount",
           "required": true,
           "typeClasses": []
         },
@@ -318,7 +363,7 @@
     },
     "define-named-range": {
       "apiName": "define-named-range",
-      "description": "Creates a named range on a tab with the specified row/column boundaries, ensuring the range id is a stable string.",
+      "description": "Registers a named range on a workbook with explicit start/end row and column bounds. Mirrors the defineNamedRange action in osdk/sdk/ontology/actions/defineNamedRange.ts.",
       "displayName": "Define Named Range",
       "operations": [
         {
@@ -327,6 +372,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -434,13 +488,13 @@
             }
           }
         },
-        "rangeId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RangeId",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "rangeName": {
@@ -452,13 +506,22 @@
           "required": true,
           "typeClasses": []
         },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "startCol": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
           "displayName": "StartCol",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "startRow": {
@@ -494,8 +557,8 @@
     },
     "project-workbook-to-envelope": {
       "apiName": "project-workbook-to-envelope",
-      "description": "Projects a workbook into the Kotoba office wire envelope format, producing a lossy JSON projection that requires rehydration for full fidelity.",
-      "displayName": "Project Workbook to Wire Envelope",
+      "description": "Serializes a workbook into the Kotoba office wire envelope format. Mirrors the projectWorkbookToEnvelope action in osdk/sdk/ontology/actions/projectWorkbookToEnvelope.ts.",
+      "displayName": "Project Workbook to Envelope",
       "operations": [
         {
           "objectTypeApiName": "WireEnvelope",
@@ -503,6 +566,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "contentType": {
           "dataType": {
             "type": "string"
@@ -536,15 +608,6 @@
           },
           "description": "",
           "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "envelopeType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EnvelopeType",
           "required": true,
           "typeClasses": []
         },
@@ -610,22 +673,49 @@
             }
           }
         },
-        "isRehydrated": {
+        "isRehydratable": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsRehydrated",
+          "displayName": "IsRehydratable",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "payloadSize": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "PayloadSize",
           "required": true,
           "typeClasses": []
         },
-        "projectedAt": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ProjectedAt",
+          "displayName": "RepositoryAnchorId",
           "required": false,
+          "typeClasses": []
+        },
+        "resourceKind": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ResourceKind",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -652,22 +742,22 @@
     },
     "rehydrate-wire-envelope": {
       "apiName": "rehydrate-wire-envelope",
-      "description": "Rehydrates a projected wire envelope back into the full workbook model, restoring cell address vectors and typed identifiers.",
+      "description": "Reads a wire envelope and reconstructs the full workbook model. Mirrors the rehydrateWireEnvelope action in osdk/sdk/ontology/actions/rehydrateWireEnvelope.ts.",
       "displayName": "Rehydrate Wire Envelope",
       "operations": [
         {
-          "objectTypeApiName": "WireEnvelope",
+          "objectTypeApiName": "Workbook",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "contentType": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ContentType",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -694,15 +784,6 @@
           },
           "description": "",
           "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "envelopeType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EnvelopeType",
           "required": true,
           "typeClasses": []
         },
@@ -768,22 +849,49 @@
             }
           }
         },
-        "isRehydrated": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsRehydrated",
-          "required": true,
-          "typeClasses": []
-        },
-        "projectedAt": {
+        "lastModified": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "ProjectedAt",
+          "displayName": "LastModified",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "tabCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "TabCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "title": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Title",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -810,7 +918,7 @@
     },
     "set-bounded-cell-value": {
       "apiName": "set-bounded-cell-value",
-      "description": "Updates the cell value or formula text of a bounded cell within a tab, respecting the bounded-cell-table-v1 migration schema.",
+      "description": "Updates the raw value or formula of a bounded cell within a tab. Mirrors the setBoundedCellValue action in osdk/sdk/ontology/actions/setBoundedCellValue.ts.",
       "displayName": "Set Bounded Cell Value",
       "operations": [
         {
@@ -819,21 +927,21 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "cellAddress": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "CellAddress",
-          "required": true,
-          "typeClasses": []
-        },
-        "cellValue": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CellValue",
           "required": true,
           "typeClasses": []
         },
@@ -935,21 +1043,48 @@
             }
           }
         },
-        "isFormulaCell": {
+        "hasStyle": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsFormulaCell",
+          "displayName": "HasStyle",
           "required": false,
           "typeClasses": []
         },
-        "styleMetadata": {
+        "numericValue": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "NumericValue",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "StyleMetadata",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "rawValue": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RawValue",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -978,117 +1113,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-sheets under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "BoundedCell": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1110,7 +1237,7 @@
         "aliases": [],
         "apiName": "BoundedCell",
         "datasources": [],
-        "description": "A single cell within a tab, carrying a value, optional formula, and style metadata. Cell addresses are represented as [row col] vectors in the model and as strings on the wire.",
+        "description": "A single cell with a bounded value, formula, or style metadata. Maps to the BoundedCell record in bounded_cells.kotoba.",
         "displayName": "Bounded Cell",
         "icon": {
           "color": "#2D72D2",
@@ -1120,24 +1247,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "cellAddress": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CellAddress",
-            "rid": "ri.BoundedCell.cellAddress",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BoundedCell.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "cellValue": {
+          "cellAddress": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CellValue",
-            "rid": "ri.BoundedCell.cellValue",
+            "displayName": "CellAddress",
+            "rid": "ri.BoundedCell.cellAddress",
             "status": {
               "type": "active"
             },
@@ -1216,24 +1343,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isFormulaCell": {
+          "hasStyle": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsFormulaCell",
-            "rid": "ri.BoundedCell.isFormulaCell",
+            "displayName": "HasStyle",
+            "rid": "ri.BoundedCell.hasStyle",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "styleMetadata": {
+          "numericValue": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "NumericValue",
+            "rid": "ri.BoundedCell.numericValue",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "StyleMetadata",
-            "rid": "ri.BoundedCell.styleMetadata",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BoundedCell.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "rawValue": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RawValue",
+            "rid": "ri.BoundedCell.rawValue",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BoundedCell.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1274,7 +1437,7 @@
     "ChartDescriptor": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1287,7 +1450,7 @@
           "cardinality": "ONE",
           "displayName": "parentTab",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Tab.tab-contains-chart-descriptor.ChartDescriptor",
+          "linkTypeRid": "ri.Tab.tab-contains-chart.ChartDescriptor",
           "objectTypeApiName": "Tab",
           "status": "ACTIVE"
         }
@@ -1296,7 +1459,7 @@
         "aliases": [],
         "apiName": "ChartDescriptor",
         "datasources": [],
-        "description": "Metadata describing a chart embedded in a workbook tab, including type and data source references.",
+        "description": "Metadata describing a chart embedded in a workbook tab, including type, data source, and axis labels. Maps to the ChartDescriptor record in chart.cljk.",
         "displayName": "Chart Descriptor",
         "icon": {
           "color": "#2D72D2",
@@ -1306,12 +1469,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "chartTitle": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ChartTitle",
-            "rid": "ri.ChartDescriptor.chartTitle",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ChartDescriptor.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1414,6 +1577,42 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ChartDescriptor.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ChartDescriptor.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "titleText": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TitleText",
+            "rid": "ri.ChartDescriptor.titleText",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1448,7 +1647,7 @@
     "NamedRange": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1457,12 +1656,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentTab",
+          "apiName": "parentWorkbook",
           "cardinality": "ONE",
-          "displayName": "parentTab",
+          "displayName": "parentWorkbook",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Tab.tab-contains-named-range.NamedRange",
-          "objectTypeApiName": "Tab",
+          "linkTypeRid": "ri.Workbook.workbook-defines-named-range.NamedRange",
+          "objectTypeApiName": "Workbook",
           "status": "ACTIVE"
         }
       ],
@@ -1470,7 +1669,7 @@
         "aliases": [],
         "apiName": "NamedRange",
         "datasources": [],
-        "description": "A named reference to a contiguous range of cells, identified by a string id that must survive wire projection.",
+        "description": "A named reference to a contiguous range of cells, used for formulas and chart data sources. Corresponds to the NamedRange record in model.cljk.",
         "displayName": "Named Range",
         "icon": {
           "color": "#2D72D2",
@@ -1480,6 +1679,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.NamedRange.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1564,12 +1775,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "rangeId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RangeId",
-            "rid": "ri.NamedRange.rangeId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.NamedRange.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1582,6 +1793,18 @@
             },
             "displayName": "RangeName",
             "rid": "ri.NamedRange.rangeName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.NamedRange.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1646,7 +1869,7 @@
     "Tab": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1672,18 +1895,10 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "namedRanges",
-          "cardinality": "MANY",
-          "displayName": "namedRanges",
-          "linkTypeRid": "ri.Tab.tab-contains-named-range.NamedRange",
-          "objectTypeApiName": "NamedRange",
-          "status": "ACTIVE"
-        },
-        {
           "apiName": "charts",
           "cardinality": "MANY",
           "displayName": "charts",
-          "linkTypeRid": "ri.Tab.tab-contains-chart-descriptor.ChartDescriptor",
+          "linkTypeRid": "ri.Tab.tab-contains-chart.ChartDescriptor",
           "objectTypeApiName": "ChartDescriptor",
           "status": "ACTIVE"
         }
@@ -1692,7 +1907,7 @@
         "aliases": [],
         "apiName": "Tab",
         "datasources": [],
-        "description": "A single worksheet tab within a workbook, identified by a string id.",
+        "description": "A single worksheet tab within a workbook, identified by a stable string id. Corresponds to the Tab record in model.cljk.",
         "displayName": "Tab",
         "icon": {
           "color": "#2D72D2",
@@ -1702,6 +1917,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Tab.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cellCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "CellCount",
+            "rid": "ri.Tab.cellCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1762,12 +2001,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isVisible": {
+          "isDefault": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsVisible",
-            "rid": "ri.Tab.isVisible",
+            "displayName": "IsDefault",
+            "rid": "ri.Tab.isDefault",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Tab.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Tab.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1780,18 +2043,6 @@
             },
             "displayName": "TabId",
             "rid": "ri.Tab.tabId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "tabIndex": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "TabIndex",
-            "rid": "ri.Tab.tabIndex",
             "status": {
               "type": "active"
             },
@@ -1844,7 +2095,7 @@
     "WireEnvelope": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1857,7 +2108,7 @@
           "cardinality": "ONE",
           "displayName": "sourceWorkbook",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Workbook.workbook-projected-to-wire-envelope.WireEnvelope",
+          "linkTypeRid": "ri.Workbook.workbook-projected-to-envelope.WireEnvelope",
           "objectTypeApiName": "Workbook",
           "status": "ACTIVE"
         }
@@ -1866,7 +2117,7 @@
         "aliases": [],
         "apiName": "WireEnvelope",
         "datasources": [],
-        "description": "The Kotoba office envelope projection of a workbook, using application/json and the :sheets/workbook resource kind. This is a lossy projection requiring rehydration.",
+        "description": "Lossy projection of a workbook into the Kotoba office envelope wire format (application/json, :sheets/workbook resource kind). Used for serialization and round-trip via wire.cljk.",
         "displayName": "Wire Envelope",
         "icon": {
           "color": "#2D72D2",
@@ -1876,6 +2127,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.WireEnvelope.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "contentType": {
             "dataType": {
               "type": "string"
@@ -1924,18 +2187,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "envelopeType": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EnvelopeType",
-            "rid": "ri.WireEnvelope.envelopeType",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1960,24 +2211,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isRehydrated": {
+          "isRehydratable": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsRehydrated",
-            "rid": "ri.WireEnvelope.isRehydrated",
+            "displayName": "IsRehydratable",
+            "rid": "ri.WireEnvelope.isRehydratable",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "projectedAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "ProjectedAt",
-            "rid": "ri.WireEnvelope.projectedAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.WireEnvelope.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "payloadSize": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "PayloadSize",
+            "rid": "ri.WireEnvelope.payloadSize",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.WireEnvelope.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "resourceKind": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ResourceKind",
+            "rid": "ri.WireEnvelope.resourceKind",
             "status": {
               "type": "active"
             },
@@ -2018,7 +2305,7 @@
     "Workbook": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2035,11 +2322,37 @@
           "status": "ACTIVE"
         },
         {
+          "apiName": "namedRanges",
+          "cardinality": "MANY",
+          "displayName": "namedRanges",
+          "linkTypeRid": "ri.Workbook.workbook-defines-named-range.NamedRange",
+          "objectTypeApiName": "NamedRange",
+          "status": "ACTIVE"
+        },
+        {
           "apiName": "envelopes",
           "cardinality": "MANY",
           "displayName": "envelopes",
-          "linkTypeRid": "ri.Workbook.workbook-projected-to-wire-envelope.WireEnvelope",
+          "linkTypeRid": "ri.Workbook.workbook-projected-to-envelope.WireEnvelope",
           "objectTypeApiName": "WireEnvelope",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.itonami-sheets-workbook-to-repository-anchor.Workbook",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.itonami-sheets-workbook-to-canonical-parent.Workbook",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -2047,7 +2360,7 @@
         "aliases": [],
         "apiName": "Workbook",
         "datasources": [],
-        "description": "Top-level spreadsheet artifact containing tabs, named ranges, and chart descriptors, projected via the Kotoba office envelope.",
+        "description": "Top-level spreadsheet artifact containing tabs, named ranges, and chart descriptors. Mirrors the kotoba-lang/sheets model.cljk workbook record.",
         "displayName": "Workbook",
         "icon": {
           "color": "#2D72D2",
@@ -2057,6 +2370,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Workbook.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2093,18 +2418,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "envelopeFormat": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EnvelopeFormat",
-            "rid": "ri.Workbook.envelopeFormat",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -2129,24 +2442,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isLocked": {
+          "lastModified": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "IsLocked",
-            "rid": "ri.Workbook.isLocked",
+            "displayName": "LastModified",
+            "rid": "ri.Workbook.lastModified",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "resourceKind": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ResourceKind",
-            "rid": "ri.Workbook.resourceKind",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Workbook.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Workbook.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "tabCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TabCount",
+            "rid": "ri.Workbook.tabCount",
             "status": {
               "type": "active"
             },
@@ -2195,54 +2532,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "itonamiSheetsWorkbookGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "itonamiSheetsWorkbookGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.itonami-sheets-workbook-to-repository-anchor.Workbook",
+          "objectTypeApiName": "Workbook",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "itonamiSheetsWorkbookDomainItems",
+          "cardinality": "MANY",
+          "displayName": "itonamiSheetsWorkbookDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.itonami-sheets-workbook-to-canonical-parent.Workbook",
+          "objectTypeApiName": "Workbook",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiSheets",
-    "description": "Ontology for the portable CLJC spreadsheet model covering workbook tabs, bounded cells, formulas, named ranges, chart descriptors, and the Kotoba office wire envelope.",
+    "description": "Governed ontology for the kotoba-lang/sheets portable CLJC workbook model, covering tabs, bounded cells, named ranges, chart descriptors, and wire envelopes with validation-gated execution.",
     "displayName": "Itonami Sheets Workbook Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-sheets-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
